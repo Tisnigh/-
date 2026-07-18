@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歐陸存在主義思想系譜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0f172a, #0f1419, #0f172a);
+            color: #e2e8f0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fcd34d;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.125rem;
+            font-weight: 400;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #f59e0b, #fbbf24, #fcd34d);
+            opacity: 0.3;
+        }
+
+        .era {
+            margin-bottom: 6rem;
+            position: relative;
+        }
+
+        .era-marker {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .era-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background-color: #fbbf24;
+            border-radius: 50%;
+            border: 4px solid #0f172a;
+            box-shadow: 0 0 0 2px #fbbf24;
+        }
+
+        .era-label {
+            color: #fcd34d;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1rem;
+            margin-left: 4rem;
+            opacity: 0.85;
+        }
+
+        .philosophers-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            justify-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 0.5rem;
+            border: 2px solid;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card.christian {
+            background-color: #1e3a8a;
+            border-color: #60a5fa;
+            box-shadow: 0 10px 25px rgba(96, 165, 250, 0.1);
+        }
+
+        .card.christian:hover {
+            border-color: #93c5fd;
+            box-shadow: 0 15px 35px rgba(96, 165, 250, 0.2);
+        }
+
+        .card.atheist {
+            background-color: #7f1d1d;
+            border-color: #f87171;
+            box-shadow: 0 10px 25px rgba(248, 113, 113, 0.1);
+        }
+
+        .card.atheist:hover {
+            border-color: #fca5a5;
+            box-shadow: 0 15px 35px rgba(248, 113, 113, 0.2);
+        }
+
+        .card.neutral {
+            background-color: #3f0f62;
+            border-color: #c084fc;
+            box-shadow: 0 10px 25px rgba(192, 132, 252, 0.1);
+        }
+
+        .card.neutral:hover {
+            border-color: #e9d5ff;
+            box-shadow: 0 15px 35px rgba(192, 132, 252, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-period {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-contribution {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .chevron {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card.christian .chevron { color: #60a5fa; }
+        .card.atheist .chevron { color: #f87171; }
+        .card.neutral .chevron { color: #c084fc; }
+
+        .chevron.expanded {
+            transform: rotate(180deg);
+        }
+
+        .card-expanded {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .card.active .card-expanded {
+            max-height: 600px;
+        }
+
+        .expanded-content {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid;
+            border-top-opacity: 20%;
+        }
+
+        .card.christian .expanded-content {
+            border-top-color: #60a5fa;
+        }
+
+        .card.atheist .expanded-content {
+            border-top-color: #f87171;
+        }
+
+        .card.neutral .expanded-content {
+            border-top-color: #c084fc;
+        }
+
+        .section {
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .key-points {
+            list-style: none;
+        }
+
+        .key-points li {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .key-points li::before {
+            content: '';
+            flex-shrink: 0;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-top: 0.4rem;
+        }
+
+        .card.christian .key-points li::before { background-color: #60a5fa; }
+        .card.atheist .key-points li::before { background-color: #f87171; }
+        .card.neutral .key-points li::before { background-color: #c084fc; }
+
+        .works {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .work-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            border: 2px solid;
+            font-weight: 500;
+        }
+
+        .card.christian .work-tag {
+            background-color: rgba(96, 165, 250, 0.1);
+            border-color: #60a5fa;
+            color: #93c5fd;
+        }
+
+        .card.atheist .work-tag {
+            background-color: rgba(248, 113, 113, 0.1);
+            border-color: #f87171;
+            color: #fca5a5;
+        }
+
+        .card.neutral .work-tag {
+            background-color: rgba(192, 132, 252, 0.1);
+            border-color: #c084fc;
+            color: #e9d5ff;
+        }
+
+        .influence {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+        }
+
+        .legend {
+            margin-top: 4rem;
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .legend-title {
+            color: #fcd34d;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .legend-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+        }
+
+        .legend-box {
+            width: 48px;
+            height: 32px;
+            border-radius: 0.25rem;
+            border: 2px solid;
+            flex-shrink: 0;
+        }
+
+        .legend-box.christian {
+            background-color: #1e3a8a;
+            border-color: #60a5fa;
+        }
+
+        .legend-box.atheist {
+            background-color: #7f1d1d;
+            border-color: #f87171;
+        }
+
+        .legend-box.neutral {
+            background-color: #3f0f62;
+            border-color: #c084fc;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .philosophers-row {
+                grid-template-columns: 1fr;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>歐陸存在主義思想系譜</h1>
+            <p class="subtitle">從笛卡爾的「我思」到20世紀中葉的思想黃金時代 — 點擊卡片展開詳細觀點</p>
+        </header>
+
+        <div class="timeline">
+            <!-- Era 1: 17世紀 -->
+            <div class="era">
+                <div class="era-marker">
+                    <div class="era-dot"></div>
+                    <div class="era-label">17世紀：主體性奠基</div>
+                </div>
+                <div class="philosophers-row">
+                    <div class="card neutral" data-id="descartes">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">René Descartes</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">勒內·笛卡爾</div>
+                                <div class="card-period">1596-1650</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">「我思故我在」— 確立主觀第一人稱視角</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>笛卡爾的懷疑論建立了現代哲學的基礎</li>
+                                        <li>將意識自我（cogito）置於認識論中心</li>
+                                        <li>啟發後世所有存在主義者對「主體性」的重視</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《沉思錄》</span>
+                                        <span class="work-tag">《方法論》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">齊克果 • 尼采</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Era 2: 19世紀 -->
+            <div class="era">
+                <div class="era-marker">
+                    <div class="era-dot"></div>
+                    <div class="era-label">19世紀：存在主義萌芽</div>
+                </div>
+                <div class="philosophers-row">
+                    <div class="card christian" data-id="kierkegaard">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Søren Kierkegaard</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">索倫·齊克果</div>
+                                <div class="card-period">1813-1855</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">焦慮、孤獨、信仰之躍</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>將焦慮（angst）視為人的基本處境</li>
+                                        <li>個體與上帝的直接關係（信仰之躍）</li>
+                                        <li>反對理性的黑格爾系統，強調主體的存在性決定</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《恐懼與戰慄》</span>
+                                        <span class="work-tag">《生存的階段》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">海德格 • 沙特</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card atheist" data-id="nietzsche">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Friedrich Nietzsche</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">弗里德里希·尼采</div>
+                                <div class="card-period">1844-1900</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">上帝已死、權力意志、永恆輪迴</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>宣布「上帝已死」，面對虛無的危機</li>
+                                        <li>權力意志作為生命的根本動力</li>
+                                        <li>超人（Übermensch）的概念——創造新價值的人</li>
+                                        <li>永恆輪迴——以肯定的方式擁抱生命</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《查拉圖斯特拉如是說》</span>
+                                        <span class="work-tag">《權力意志》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">海德格 • 沙特</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Era 3: 20世紀初 -->
+            <div class="era">
+                <div class="era-marker">
+                    <div class="era-dot"></div>
+                    <div class="era-label">20世紀初：現象學方法</div>
+                </div>
+                <div class="philosophers-row">
+                    <div class="card neutral" data-id="husserl">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Edmund Husserl</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">愛德蒙·胡塞爾</div>
+                                <div class="card-period">1859-1938</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">回到事物本身 — 現象學方法論</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>現象學是研究意識現象的方法</li>
+                                        <li>懸擱（epoché）——暫時擱置對事物客觀存在的判斷</li>
+                                        <li>本質直觀（intuition of essences）</li>
+                                        <li>為存在主義提供了分析的哲學工具</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《邏輯研究》</span>
+                                        <span class="work-tag">《現象學觀念》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">海德格 • 沙特 • 梅洛龐蒂</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Era 4: 20世紀中葉 -->
+            <div class="era">
+                <div class="era-marker">
+                    <div class="era-dot"></div>
+                    <div class="era-label">20世紀中葉：黃金時代</div>
+                </div>
+                <div class="philosophers-row">
+                    <div class="card neutral" data-id="heidegger">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Martin Heidegger</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">馬丁·海德格</div>
+                                <div class="card-period">1889-1976</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">此在（Dasein）、走向死亡的存在</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>此在（Dasein）：人具有「存在」的獨特方式</li>
+                                        <li>存在總是「向著死亡」的存在（being-toward-death）</li>
+                                        <li>非本真性vs本真性：人可被「世界」所吞沒</li>
+                                        <li>時間性是理解存在的關鍵</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《存在與時間》</span>
+                                        <span class="work-tag">《林中路》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">沙特 • 梅洛龐蒂 • 現象學傳統</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card atheist" data-id="sartre">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Jean-Paul Sartre</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">尚-保羅·沙特</div>
+                                <div class="card-period">1905-1980</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">存在先於本質、絕對自由、自欺</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>存在先於本質：人首先存在，然後才去定義自己</li>
+                                        <li>絕對自由（absolute freedom）：我們無可逃避地自由</li>
+                                        <li>自欺（bad faith）：假裝自己沒有自由</li>
+                                        <li>我與他者的對立：他人的注視客體化了我</li>
+                                        <li>政治承諾與知識分子責任</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《存在與虛無》</span>
+                                        <span class="work-tag">《自由之路》系列</span>
+                                        <span class="work-tag">《存在主義是一種人道主義》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">波娃 • 卡繆 • 布爾迪厄</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card atheist" data-id="beauvoir">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Simone de Beauvoir</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">西蒙·波娃</div>
+                                <div class="card-period">1908-1986</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">第二性、女性的存在主義</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>女性被定義為「第二性」—— 他者性的投射</li>
+                                        <li>將存在主義應用於性別批評</li>
+                                        <li>女性必須爭取存在的真實性和自由</li>
+                                        <li>親密關係中的相互承認</li>
+                                        <li>道德自由與倫理責任的統一</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《第二性》</span>
+                                        <span class="work-tag">《一個女人的道德》</span>
+                                        <span class="work-tag">《倦怠道德》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">女性主義運動 • 後現代理論</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card atheist" data-id="camus">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Albert Camus</div>
+                                <div style="font-size: 0.875rem; color: #cbd5e1; margin-bottom: 0.25rem;">阿爾貝·卡繆</div>
+                                <div class="card-period">1913-1960</div>
+                            </div>
+                            <div class="chevron">▼</div>
+                        </div>
+                        <div class="card-contribution">荒謬主義、薛西弗斯、反抗者</div>
+                        <div class="card-expanded">
+                            <div class="expanded-content">
+                                <div class="section">
+                                    <div class="section-title">核心思想</div>
+                                    <ul class="key-points">
+                                        <li>荒謬：人類對意義的渴望與世界的無意義相衝突</li>
+                                        <li>薛西弗斯神話：在荒謬中找到反抗與幸福</li>
+                                        <li>「一個人必須想像薛西弗斯是幸福的」</li>
+                                        <li>反抗不是暴力革命，而是清醒的拒絕</li>
+                                        <li>與沙特的政治決裂：拒絕暴力辯證法</li>
+                                    </ul>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">主要著作</div>
+                                    <div class="works">
+                                        <span class="work-tag">《薛西弗斯的神話》</span>
+                                        <span class="work-tag">《反抗者》</span>
+                                        <span class="work-tag">《局外人》</span>
+                                    </div>
+                                </div>
+                                <div class="section">
+                                    <div class="section-title">思想影響</div>
+                                    <div class="influence">後現代理論 • 法國新浪潮電影</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-title">圖例</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-box christian"></div>
+                    <span>基督教陣營</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box atheist"></div>
+                    <span>無神論陣營</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box neutral"></div>
+                    <span>方法論/中立</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>思想是流動的，邊界是相對的——此圖旨在展現主要脈絡，而非絕對分類</p>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.card').forEach(card => {
+            const chevron = card.querySelector('.chevron');
+            
+            card.addEventListener('click', () => {
+                card.classList.toggle('active');
+                chevron.classList.toggle('expanded');
+            });
+        });
+    </script>
+</body>
+</html>
